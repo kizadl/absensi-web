@@ -29,9 +29,26 @@ class PresensiController extends Controller
     public function index(Request $request)
     {
         $presensi = self::filteredQuery($request)->paginate(20)->withQueryString();
-        $mahasiswaList = User::where('role', 'mahasiswa')->orderBy('name')->get(['id', 'name']);
+        $selectedMahasiswa = $request->filled('mahasiswa_id')
+            ? User::where('role', 'mahasiswa')->find($request->integer('mahasiswa_id'))
+            : null;
 
-        return view('admin.presensi.index', compact('presensi', 'mahasiswaList'));
+        return view('admin.presensi.index', compact('presensi', 'selectedMahasiswa'));
+    }
+
+    public function searchMahasiswa(Request $request)
+    {
+        $q = trim((string) $request->string('q'));
+        if (strlen($q) < 2) {
+            return response()->json([]);
+        }
+
+        $results = User::where('role', 'mahasiswa')
+            ->where(fn ($w) => $w->where('name', 'like', "%{$q}%")->orWhere('nim', 'like', "%{$q}%"))
+            ->limit(10)
+            ->get(['id', 'name', 'nim']);
+
+        return response()->json($results);
     }
 
     public function show(Attendance $attendance)
