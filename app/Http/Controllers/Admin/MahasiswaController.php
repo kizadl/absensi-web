@@ -22,7 +22,7 @@ class MahasiswaController extends Controller
                 });
             })
             ->orderBy('name')
-            ->paginate(15)
+            ->paginate(10)
             ->withQueryString();
 
         return view('admin.mahasiswa.index', compact('mahasiswa', 'search'));

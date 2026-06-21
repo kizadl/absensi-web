@@ -70,3 +70,21 @@ it('does not allow editing an admin via mahasiswa routes', function () {
     actingAs($this->admin)->get(route('admin.mahasiswa.edit', $otherAdmin))
         ->assertNotFound();
 });
+
+it('paginates mahasiswa 10 per page', function () {
+    User::factory()->count(12)->create(['role' => 'mahasiswa']);
+
+    $response = actingAs($this->admin)->get(route('admin.mahasiswa.index'));
+
+    $response->assertOk();
+
+    $mahasiswa = $response->viewData('mahasiswa');
+
+    expect($mahasiswa->perPage())->toBe(10)
+        ->and($mahasiswa->total())->toBeGreaterThanOrEqual(12)
+        ->and($mahasiswa->hasPages())->toBeTrue();
+
+    $page2 = actingAs($this->admin)->get(route('admin.mahasiswa.index', ['page' => 2]));
+    $page2->assertOk();
+    expect($page2->viewData('mahasiswa')->currentPage())->toBe(2);
+});
