@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MahasiswaController;
 use App\Http\Controllers\Admin\PresensiController;
+use App\Http\Controllers\Admin\PresensiExportController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -29,9 +30,15 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::resource('mahasiswa', MahasiswaController::class)
         ->except(['show']);
 
-    // Presensi routes — export routes (Task 6) must be inserted ABOVE the {attendance} show route.
-    // Order: index → [export/excel, export/pdf will go here in Task 6] → {attendance} show (LAST).
+    // Presensi routes — literal export routes MUST precede the {attendance} wildcard.
+    // Order: index → export/excel → export/pdf → {attendance} show (LAST).
     Route::get('presensi', [PresensiController::class, 'index'])->name('presensi.index');
+
+    // Literal export routes MUST come before the {attendance} wildcard below.
+    Route::get('presensi/export/excel', [PresensiExportController::class, 'excel'])->name('presensi.export.excel');
+    Route::get('presensi/export/pdf', [PresensiExportController::class, 'pdf'])->name('presensi.export.pdf');
+
+    // Parameterized show route comes LAST so it does not swallow /presensi/export/*.
     Route::get('presensi/{attendance}', [PresensiController::class, 'show'])->name('presensi.show');
 
     Route::get('settings', [SettingController::class, 'edit'])->name('settings.edit');
