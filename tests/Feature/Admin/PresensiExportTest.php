@@ -3,6 +3,7 @@
 use App\Exports\PresensiExport;
 use App\Models\Attendance;
 use App\Models\User;
+use Carbon\Carbon;
 use Maatwebsite\Excel\Facades\Excel;
 
 use function Pest\Laravel\actingAs;
@@ -14,15 +15,15 @@ beforeEach(function () {
     $this->admin = User::factory()->create(['role' => 'admin']);
 });
 
+afterEach(function () {
+    Carbon::setTestNow();
+});
+
 it('downloads excel file', function () {
+    Carbon::setTestNow(Carbon::parse('2026-06-21 08:00:00'));
     Excel::fake();
     actingAs($this->admin)->get(route('admin.presensi.export.excel'))->assertOk();
-    // Use reflection to access the fake's downloads and assert filename pattern
-    $fakeExcel = Excel::getFacadeRoot();
-    $downloads = (fn () => $this->downloads)->call($fakeExcel);
-    $fileNames = array_keys($downloads);
-    expect($fileNames)->toHaveCount(1);
-    expect($fileNames[0])->toMatch('/^presensi-\d{8}-\d{6}\.xlsx$/');
+    Excel::assertDownloaded('presensi-20260621-080000.xlsx');
 });
 
 it('downloads a pdf', function () {
