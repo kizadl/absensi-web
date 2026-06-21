@@ -17,9 +17,9 @@ class SettingController extends Controller
             'campus_lat' => (float) $s->campus_lat,
             'campus_lng' => (float) $s->campus_lng,
             'radius_meters' => (int) $s->radius_meters,
-            'check_in_start' => substr((string) $s->check_in_start, 0, 8),
-            'late_after' => substr((string) $s->late_after, 0, 8),
-            'check_out_start' => substr((string) $s->check_out_start, 0, 8),
+            'check_in_start' => \Illuminate\Support\Carbon::parse($s->check_in_start)->format('H:i'),
+            'late_after' => \Illuminate\Support\Carbon::parse($s->late_after)->format('H:i'),
+            'check_out_start' => \Illuminate\Support\Carbon::parse($s->check_out_start)->format('H:i'),
             'timezone' => $s->timezone,
         ]);
     }

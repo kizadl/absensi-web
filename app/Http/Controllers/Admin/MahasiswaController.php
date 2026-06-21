@@ -7,8 +7,6 @@ use App\Http\Requests\Admin\StoreMahasiswaRequest;
 use App\Http\Requests\Admin\UpdateMahasiswaRequest;
 use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
-
 class MahasiswaController extends Controller
 {
     public function index(Request $request)
@@ -39,7 +37,6 @@ class MahasiswaController extends Controller
     {
         $data = $request->validated();
         $data['role'] = 'mahasiswa';
-        $data['password'] = Hash::make($data['password']);
 
         User::create($data);
 
@@ -82,7 +79,7 @@ class MahasiswaController extends Controller
             'password' => ['required', 'confirmed', \Illuminate\Validation\Rules\Password::min(8)],
         ]);
 
-        $mahasiswa->update(['password' => Hash::make($request->input('password'))]);
+        $mahasiswa->update(['password' => $request->input('password')]);
 
         return redirect()->route('admin.mahasiswa.index')
             ->with('status', 'Password mahasiswa berhasil direset.');

@@ -3,6 +3,7 @@
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
 
 uses(RefreshDatabase::class);
 
@@ -79,4 +80,24 @@ it('rejects a request bearing an invalid token with 401', function () {
     $this->withHeader('Authorization', 'Bearer invalid-token')
         ->postJson('/api/logout')
         ->assertStatus(401);
+});
+
+it('blocks login after 6 failed attempts with 429', function () {
+    User::factory()->create(['username' => 'throttletest', 'password' => Hash::make('password')]);
+
+    // Buat 6 percobaan gagal — setiap percobaan dari IP yang sama (unik untuk test ini)
+    for ($i = 0; $i < 6; $i++) {
+        $this->withServerVariables(['REMOTE_ADDR' => '203.0.113.77'])
+            ->postJson('/api/login', [
+                'username' => 'throttletest',
+                'password' => 'wrong-password',
+            ])->assertStatus(422);
+    }
+
+    // Percobaan ke-7 harus kena throttle (429)
+    $this->withServerVariables(['REMOTE_ADDR' => '203.0.113.77'])
+        ->postJson('/api/login', [
+            'username' => 'throttletest',
+            'password' => 'wrong-password',
+        ])->assertStatus(429);
 });

@@ -28,7 +28,10 @@ it('returns the campus location config for an authenticated user', function () {
         ])
         ->assertJsonPath('campus_name', 'Kampus A')
         ->assertJsonPath('radius_meters', 100)
-        ->assertJsonPath('timezone', 'Asia/Jakarta');
+        ->assertJsonPath('timezone', 'Asia/Jakarta')
+        ->assertJsonPath('check_in_start', '06:00')
+        ->assertJsonPath('late_after', '08:00')
+        ->assertJsonPath('check_out_start', '15:00');
 });
 
 it('blocks settings access without a token', function () {

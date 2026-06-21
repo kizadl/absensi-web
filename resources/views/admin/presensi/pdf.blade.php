@@ -18,7 +18,7 @@
         <thead>
             <tr>
                 <th>Tanggal</th><th>Nama</th><th>NIM</th><th>Masuk</th>
-                <th>Pulang</th><th>Status</th>
+                <th>Pulang</th><th>Status</th><th>Alamat Masuk</th><th>Alamat Pulang</th>
             </tr>
         </thead>
         <tbody>
@@ -30,9 +30,11 @@
                     <td>{{ $row->check_in_at ? \Illuminate\Support\Carbon::parse($row->check_in_at)->format('H:i') : '-' }}</td>
                     <td>{{ $row->check_out_at ? \Illuminate\Support\Carbon::parse($row->check_out_at)->format('H:i') : '-' }}</td>
                     <td>{{ $row->check_in_status ?? '-' }}</td>
+                    <td>{{ $row->check_in_address ?? '-' }}</td>
+                    <td>{{ $row->check_out_address ?? '-' }}</td>
                 </tr>
             @empty
-                <tr><td colspan="6" style="text-align:center;">Tidak ada data.</td></tr>
+                <tr><td colspan="8" style="text-align:center;">Tidak ada data.</td></tr>
             @endforelse
         </tbody>
     </table>

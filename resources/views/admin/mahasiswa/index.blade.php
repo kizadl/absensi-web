@@ -35,10 +35,10 @@
                                 class="text-blue-600 hover:underline">Edit</a>
                             <form method="POST" action="{{ route('admin.mahasiswa.reset-password', $m) }}"
                                 class="inline ml-2"
-                                onsubmit="return confirm('Reset password mahasiswa ini?');">
+                                onsubmit="return submitResetPassword(this);">
                                 @csrf
-                                <input type="hidden" name="password" value="password123">
-                                <input type="hidden" name="password_confirmation" value="password123">
+                                <input type="hidden" name="password" value="">
+                                <input type="hidden" name="password_confirmation" value="">
                                 <button type="submit" class="text-amber-600 hover:underline">Reset Pwd</button>
                             </form>
                             <form method="POST" action="{{ route('admin.mahasiswa.destroy', $m) }}"
@@ -62,4 +62,22 @@
     </div>
 
     <div class="mt-4">{{ $mahasiswa->links() }}</div>
+
+    <script>
+    function submitResetPassword(form) {
+        var pwd = prompt('Masukkan password baru (minimal 8 karakter):');
+        if (!pwd || pwd.length < 8) {
+            if (pwd !== null) alert('Password minimal 8 karakter.');
+            return false;
+        }
+        var conf = prompt('Konfirmasi password baru:');
+        if (pwd !== conf) {
+            alert('Password tidak cocok.');
+            return false;
+        }
+        form.querySelector('[name="password"]').value = pwd;
+        form.querySelector('[name="password_confirmation"]').value = conf;
+        return true;
+    }
+    </script>
 </x-admin-layout>
