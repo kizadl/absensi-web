@@ -29,6 +29,7 @@ class UserFactory extends Factory
             'nim' => fake()->unique()->numerify('##########'),
             'username' => fake()->unique()->userName(),
             'email' => fake()->unique()->safeEmail(),
+            'email_verified_at' => now(),
             'phone' => fake()->numerify('08##########'),
             'password' => static::$password ??= Hash::make('password'),
             'photo' => null,
