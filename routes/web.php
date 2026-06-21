@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MahasiswaController;
+use App\Http\Controllers\Admin\PresensiController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -26,6 +27,11 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
         ->name('mahasiswa.reset-password');
     Route::resource('mahasiswa', MahasiswaController::class)
         ->except(['show']);
+
+    // Presensi routes — export routes (Task 6) must be inserted ABOVE the {attendance} show route.
+    // Order: index → [export/excel, export/pdf will go here in Task 6] → {attendance} show (LAST).
+    Route::get('presensi', [PresensiController::class, 'index'])->name('presensi.index');
+    Route::get('presensi/{attendance}', [PresensiController::class, 'show'])->name('presensi.show');
 });
 
 require __DIR__.'/auth.php';
