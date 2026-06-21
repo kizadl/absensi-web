@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AttendanceController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ProfileController;
 use App\Http\Controllers\Api\SettingController;
@@ -14,4 +15,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::match(['POST', 'PUT'], '/profile', [ProfileController::class, 'update']);
 
     Route::get('/settings/location', [SettingController::class, 'location']);
+
+    Route::prefix('attendance')->group(function () {
+        Route::get('/today', [AttendanceController::class, 'today']);
+        Route::post('/check-in', [AttendanceController::class, 'checkIn']);
+        Route::post('/check-out', [AttendanceController::class, 'checkOut']);
+        Route::get('/history', [AttendanceController::class, 'history']);
+    });
 });
