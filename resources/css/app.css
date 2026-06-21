@@ -1,3 +1,107 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+[x-cloak] {
+    display: none !important;
+}
+
+@layer base {
+    body {
+        @apply text-slate-700 antialiased;
+    }
+    h1,
+    h2,
+    h3 {
+        @apply text-slate-900;
+    }
+}
+
+@layer components {
+    /* Surfaces */
+    .card {
+        @apply rounded-2xl border border-slate-200/80 bg-white shadow-sm;
+    }
+
+    /* Buttons */
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:cursor-not-allowed disabled:opacity-60;
+    }
+    .btn-primary {
+        @apply bg-blue-600 text-white hover:bg-blue-700 focus-visible:ring-blue-500;
+    }
+    .btn-secondary {
+        @apply border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 focus-visible:ring-slate-400;
+    }
+    .btn-danger {
+        @apply bg-rose-600 text-white hover:bg-rose-700 focus-visible:ring-rose-500;
+    }
+    .btn-ghost {
+        @apply text-slate-600 hover:bg-slate-100 focus-visible:ring-slate-300;
+    }
+    .btn-sm {
+        @apply gap-1.5 rounded-lg px-3 py-1.5 text-xs;
+    }
+
+    /* Forms */
+    .label {
+        @apply mb-1.5 block text-sm font-medium text-slate-700;
+    }
+    .input {
+        @apply block w-full rounded-xl border-slate-300 text-sm text-slate-800 shadow-sm transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30;
+    }
+
+    /* Badges */
+    .badge {
+        @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold;
+    }
+    .badge-success {
+        @apply bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/20;
+    }
+    .badge-warn {
+        @apply bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-600/20;
+    }
+    .badge-muted {
+        @apply bg-slate-100 text-slate-600 ring-1 ring-inset ring-slate-400/30;
+    }
+    .badge-info {
+        @apply bg-blue-50 text-blue-700 ring-1 ring-inset ring-blue-600/20;
+    }
+
+    /* Tables */
+    .th {
+        @apply whitespace-nowrap px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500;
+    }
+    .td {
+        @apply px-4 py-3.5 text-sm text-slate-700;
+    }
+}
+
+@layer utilities {
+    .animate-rise {
+        animation: rise 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Motion is purposeful and fast; respect users who opt out. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+}
