@@ -17,8 +17,12 @@ beforeEach(function () {
 it('downloads excel file', function () {
     Excel::fake();
     actingAs($this->admin)->get(route('admin.presensi.export.excel'))->assertOk();
-    Excel::matchByRegex();
-    Excel::assertDownloaded('/presensi-\d{8}-\d{6}\.xlsx/');
+    // Use reflection to access the fake's downloads and assert filename pattern
+    $fakeExcel = Excel::getFacadeRoot();
+    $downloads = (fn () => $this->downloads)->call($fakeExcel);
+    $fileNames = array_keys($downloads);
+    expect($fileNames)->toHaveCount(1);
+    expect($fileNames[0])->toMatch('/^presensi-\d{8}-\d{6}\.xlsx$/');
 });
 
 it('downloads a pdf', function () {
