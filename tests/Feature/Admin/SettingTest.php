@@ -48,3 +48,20 @@ it('rejects invalid settings', function () {
         'timezone' => 'Mars/Phobos',
     ])->assertSessionHasErrors(['campus_name', 'campus_lat', 'radius_meters', 'check_in_start', 'timezone']);
 });
+
+it('loads settings form even when no settings row exists', function () {
+    // Explicitly delete all settings
+    Setting::query()->delete();
+    expect(Setting::count())->toBe(0);
+
+    // GET the edit page - should load and create a default settings row
+    actingAs($this->admin)->get(route('admin.settings.edit'))
+        ->assertOk()
+        ->assertSee('id="map"', false);
+
+    // Verify a settings row now exists with defaults
+    expect(Setting::count())->toBe(1);
+    $s = Setting::current();
+    expect($s->campus_name)->toBe('Kampus Utama');
+    expect($s->radius_meters)->toBe(100);
+});
