@@ -13,11 +13,7 @@
     <nav class="flex-1 px-3 py-4 space-y-1">
         @foreach ($nav as $item)
             @php
-                try {
-                    $active = request()->routeIs($item['route']);
-                } catch (\Exception $e) {
-                    $active = false;
-                }
+                $active = request()->routeIs($item['route']);
             @endphp
             @php $href = '#'; @endphp
             @php

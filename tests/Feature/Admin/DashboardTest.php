@@ -27,5 +27,6 @@ it('shows stat cards with correct counts', function () {
         ->assertViewHas('totalMahasiswa', 2)
         ->assertViewHas('hadirHariIni', 1)
         ->assertViewHas('terlambatHariIni', 1)
-        ->assertViewHas('belumAbsen', 1);
+        ->assertViewHas('belumAbsen', 1)
+        ->assertSee('<title>Dashboard', false);
 });
