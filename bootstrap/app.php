@@ -13,6 +13,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        // Di belakang reverse proxy (Nginx Proxy Manager): percayai header
+        // X-Forwarded-* agar Laravel mengenali skema HTTPS & IP klien asli.
+        $middleware->trustProxies(at: '*');
+
         $middleware->alias([
             'admin' => EnsureAdmin::class,
         ]);
