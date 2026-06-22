@@ -18,6 +18,7 @@ class Attendance extends Model
      */
     protected $fillable = [
         'user_id',
+        'course_id',
         'date',
         'check_in_at',
         'check_in_lat',
@@ -54,5 +55,13 @@ class Attendance extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * @return BelongsTo<Course, $this>
+     */
+    public function course(): BelongsTo
+    {
+        return $this->belongsTo(Course::class);
     }
 }

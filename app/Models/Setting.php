@@ -20,9 +20,6 @@ class Setting extends Model
         'campus_lat',
         'campus_lng',
         'radius_meters',
-        'check_in_start',
-        'late_after',
-        'check_out_start',
         'timezone',
     ];
 
