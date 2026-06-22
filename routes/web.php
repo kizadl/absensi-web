@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\CourseController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MahasiswaController;
 use App\Http\Controllers\Admin\PresensiController;
@@ -32,6 +33,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::post('mahasiswa/{mahasiswa}/reset-password', [MahasiswaController::class, 'resetPassword'])
         ->name('mahasiswa.reset-password');
     Route::resource('mahasiswa', MahasiswaController::class)
+        ->except(['show']);
+
+    Route::resource('courses', CourseController::class)
         ->except(['show']);
 
     // Presensi routes — literal export routes MUST precede the {attendance} wildcard.
