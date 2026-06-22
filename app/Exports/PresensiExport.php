@@ -20,7 +20,7 @@ class PresensiExport implements FromCollection, WithHeadings, WithMapping
 
     public function headings(): array
     {
-        return ['Tanggal', 'Nama', 'NIM', 'Masuk', 'Pulang', 'Status', 'Alamat Masuk', 'Alamat Pulang'];
+        return ['Tanggal', 'Nama', 'NIM', 'Matkul', 'Kode', 'Masuk', 'Pulang', 'Status', 'Alamat Masuk', 'Alamat Pulang'];
     }
 
     public function map($row): array
@@ -29,6 +29,8 @@ class PresensiExport implements FromCollection, WithHeadings, WithMapping
             Carbon::parse($row->date)->format('Y-m-d'),
             $row->user?->name,
             $row->user?->nim,
+            $row->course?->name ?? '-',
+            $row->course?->code ?? '-',
             $row->check_in_at ? Carbon::parse($row->check_in_at)->format('H:i') : '-',
             $row->check_out_at ? Carbon::parse($row->check_out_at)->format('H:i') : '-',
             $row->check_in_status ?? '-',

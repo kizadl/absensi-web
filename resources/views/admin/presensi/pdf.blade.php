@@ -17,7 +17,7 @@
     <table>
         <thead>
             <tr>
-                <th>Tanggal</th><th>Nama</th><th>NIM</th><th>Masuk</th>
+                <th>Tanggal</th><th>Nama</th><th>NIM</th><th>Matkul</th><th>Masuk</th>
                 <th>Pulang</th><th>Status</th><th>Alamat Masuk</th><th>Alamat Pulang</th>
             </tr>
         </thead>
@@ -27,6 +27,7 @@
                     <td>{{ \Illuminate\Support\Carbon::parse($row->date)->format('d M Y') }}</td>
                     <td>{{ $row->user?->name }}</td>
                     <td>{{ $row->user?->nim }}</td>
+                    <td>{{ $row->course ? $row->course->code.' — '.$row->course->name : '-' }}</td>
                     <td>{{ $row->check_in_at ? \Illuminate\Support\Carbon::parse($row->check_in_at)->format('H:i') : '-' }}</td>
                     <td>{{ $row->check_out_at ? \Illuminate\Support\Carbon::parse($row->check_out_at)->format('H:i') : '-' }}</td>
                     <td>{{ $row->check_in_status ?? '-' }}</td>
@@ -34,7 +35,7 @@
                     <td>{{ $row->check_out_address ?? '-' }}</td>
                 </tr>
             @empty
-                <tr><td colspan="8" style="text-align:center;">Tidak ada data.</td></tr>
+                <tr><td colspan="9" style="text-align:center;">Tidak ada data.</td></tr>
             @endforelse
         </tbody>
     </table>
