@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Course;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -17,12 +18,17 @@ class AttendanceFactory extends Factory
      */
     public function definition(): array
     {
-        $date = fake()->dateTimeBetween('-30 days', 'now');
-        $checkIn = (clone $date)->setTime(7, fake()->numberBetween(0, 59));
+        // Static counter ensures each factory-built row gets a distinct date,
+        // preventing UNIQUE(user_id, course_id, date) violations when bulk-creating
+        // multiple attendances for the same user+course (e.g. pagination tests).
+        static $seq = 0;
+        $date = now()->subDays($seq++)->toDateString();
+        $checkIn = \DateTime::createFromFormat('Y-m-d H:i', $date . ' 07:' . fake()->numberBetween(0, 59));
 
         return [
             'user_id' => User::factory(),
-            'date' => $checkIn->format('Y-m-d'),
+            'course_id' => Course::factory(),
+            'date' => $date,
             'check_in_at' => $checkIn,
             'check_in_lat' => -8.1721000,
             'check_in_lng' => 113.7000000,
