@@ -2,14 +2,12 @@
 
 use App\Models\Course;
 use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\get;
-use function Pest\Laravel\post;
-use function Pest\Laravel\put;
-use function Pest\Laravel\delete;
 
-uses(\Illuminate\Foundation\Testing\RefreshDatabase::class);
+uses(RefreshDatabase::class);
 
 function adminUser(): User
 {
@@ -19,11 +17,11 @@ function adminUser(): User
 function validCoursePayload(array $overrides = []): array
 {
     return array_merge([
-        'name'            => 'Pemrograman Web',
-        'code'            => 'IF301',
-        'lecturer'        => 'Budi Santoso',
-        'check_in_start'  => '07:00',
-        'late_after'      => '07:30',
+        'name' => 'Pemrograman Web',
+        'code' => 'IF301',
+        'lecturer' => 'Budi Santoso',
+        'check_in_start' => '07:00',
+        'late_after' => '07:30',
         'check_out_start' => '15:00',
     ], $overrides);
 }
@@ -67,7 +65,7 @@ it('rejects late_after before check_in_start', function () {
     actingAs(adminUser())
         ->post(route('admin.courses.store'), validCoursePayload([
             'check_in_start' => '07:30',
-            'late_after'     => '07:00',
+            'late_after' => '07:00',
         ]))
         ->assertSessionHasErrors('late_after');
 });
@@ -75,7 +73,7 @@ it('rejects late_after before check_in_start', function () {
 it('rejects check_out_start before late_after', function () {
     actingAs(adminUser())
         ->post(route('admin.courses.store'), validCoursePayload([
-            'late_after'      => '07:30',
+            'late_after' => '07:30',
             'check_out_start' => '07:15',
         ]))
         ->assertSessionHasErrors('check_out_start');
