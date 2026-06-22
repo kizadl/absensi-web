@@ -1,31 +1,50 @@
 <?php
 
+use App\Models\Course;
 use App\Models\Setting;
 use App\Services\AttendanceStatusService;
 use Carbon\Carbon;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 
-function lateAfterSetting(string $lateAfter = '08:00:00'): Setting
+uses(RefreshDatabase::class);
+
+function makeCourse(string $lateAfter): Course
 {
-    return new Setting([
-        'late_after' => $lateAfter,
-        'timezone' => 'Asia/Jakarta',
-    ]);
+    Setting::factory()->create(['timezone' => 'Asia/Jakarta']);
+
+    return Course::factory()->create(['late_after' => $lateAfter]);
 }
 
-it('marks tepat_waktu when before late_after', function () {
-    $svc = new AttendanceStatusService();
-    $time = Carbon::parse('2026-06-21 07:59:59', 'Asia/Jakarta');
-    expect($svc->checkInStatus($time, lateAfterSetting()))->toBe('tepat_waktu');
+it('returns tepat_waktu before late_after', function () {
+    $course = makeCourse('07:30:00');
+    $time = Carbon::parse('2026-06-22 07:15:00', 'Asia/Jakarta');
+
+    expect(app(AttendanceStatusService::class)->checkInStatus($time, $course))
+        ->toBe('tepat_waktu');
 });
 
-it('marks tepat_waktu exactly at late_after', function () {
-    $svc = new AttendanceStatusService();
-    $time = Carbon::parse('2026-06-21 08:00:00', 'Asia/Jakarta');
-    expect($svc->checkInStatus($time, lateAfterSetting()))->toBe('tepat_waktu');
+it('returns tepat_waktu exactly at late_after', function () {
+    $course = makeCourse('07:30:00');
+    $time = Carbon::parse('2026-06-22 07:30:00', 'Asia/Jakarta');
+
+    expect(app(AttendanceStatusService::class)->checkInStatus($time, $course))
+        ->toBe('tepat_waktu');
 });
 
-it('marks terlambat when after late_after', function () {
-    $svc = new AttendanceStatusService();
-    $time = Carbon::parse('2026-06-21 08:00:01', 'Asia/Jakarta');
-    expect($svc->checkInStatus($time, lateAfterSetting()))->toBe('terlambat');
+it('returns terlambat after late_after', function () {
+    $course = makeCourse('07:30:00');
+    $time = Carbon::parse('2026-06-22 07:31:00', 'Asia/Jakarta');
+
+    expect(app(AttendanceStatusService::class)->checkInStatus($time, $course))
+        ->toBe('terlambat');
+});
+
+it('uses the per-course late_after, not a global one', function () {
+    $strict = makeCourse('07:30:00');
+    $lenient = Course::factory()->create(['late_after' => '09:00:00']);
+    $time = Carbon::parse('2026-06-22 08:00:00', 'Asia/Jakarta');
+
+    $svc = app(AttendanceStatusService::class);
+    expect($svc->checkInStatus($time, $strict))->toBe('terlambat');
+    expect($svc->checkInStatus($time, $lenient))->toBe('tepat_waktu');
 });
