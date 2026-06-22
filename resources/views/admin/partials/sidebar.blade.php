@@ -2,6 +2,7 @@
     $nav = [
         ['route' => 'admin.dashboard',       'match' => 'admin.dashboard',   'label' => 'Dashboard',  'icon' => 'layout-dashboard'],
         ['route' => 'admin.mahasiswa.index', 'match' => 'admin.mahasiswa.*', 'label' => 'Mahasiswa',  'icon' => 'graduation-cap'],
+        ['route' => 'admin.courses.index',   'match' => 'admin.courses.*',   'label' => 'Mata Kuliah', 'icon' => 'clipboard-list'],
         ['route' => 'admin.presensi.index',  'match' => 'admin.presensi.*',  'label' => 'Presensi',   'icon' => 'calendar-check'],
         ['route' => 'admin.settings.edit',   'match' => 'admin.settings.*',  'label' => 'Pengaturan', 'icon' => 'settings'],
     ];
