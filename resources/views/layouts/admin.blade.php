@@ -88,6 +88,87 @@
             </main>
         </div>
     </div>
+    {{-- SweetAlert2 — konfirmasi seragam (hapus & reset password) menggantikan dialog native. --}}
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        .swal2-popup { border-radius: 1rem; font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif; padding: 1.75rem; }
+        .swal2-title { font-size: 1.125rem; color: #1e293b; }
+        .swal2-html-container { color: #475569; font-size: 0.925rem; }
+        .swal2-actions { gap: 0.5rem; }
+        .swal2-confirm, .swal2-cancel { border-radius: 0.625rem !important; font-weight: 600; box-shadow: none !important; padding: 0.55rem 1.1rem; }
+        .swal2-input { border-radius: 0.625rem; border-color: #e2e8f0; box-shadow: none; }
+        .swal2-input:focus { border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
+        .swal2-validation-message { border-radius: 0.625rem; }
+    </style>
+    <script>
+        // Konfirmasi terpusat untuk seluruh panel admin. Tandai form dengan data-attribute:
+        //   Hapus        : data-confirm-delete data-label="mahasiswa" data-name="..." [data-note="..."]
+        //   Reset password: data-reset-password data-name="..."
+        // Nama di-render sebagai teks (auto-escape SweetAlert) sehingga aman dari karakter kutip.
+        (function () {
+            function escapeHtml(s) {
+                return String(s).replace(/[&<>"']/g, function (c) {
+                    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+                });
+            }
+
+            document.addEventListener('submit', function (e) {
+                var form = e.target;
+                if (typeof Swal === 'undefined' || !form.matches) return;
+
+                if (form.matches('[data-confirm-delete]')) {
+                    e.preventDefault();
+                    var name = form.dataset.name || '';
+                    var label = form.dataset.label || 'data ini';
+                    var note = form.dataset.note || '';
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Hapus ' + label + '?',
+                        text: (name ? '"' + name + '"' : 'Data ini') + ' akan dihapus permanen' + note + '.',
+                        showCancelButton: true,
+                        reverseButtons: true,
+                        confirmButtonText: 'Ya, hapus',
+                        cancelButtonText: 'Batal',
+                        confirmButtonColor: '#e11d48',
+                        cancelButtonColor: '#64748b',
+                    }).then(function (r) { if (r.isConfirmed) form.submit(); });
+                    return;
+                }
+
+                if (form.matches('[data-reset-password]')) {
+                    e.preventDefault();
+                    var who = form.dataset.name || 'mahasiswa';
+                    Swal.fire({
+                        title: 'Reset Password',
+                        html: '<p style="margin:0 0 .75rem;color:#475569;font-size:.9rem">Password baru untuk <b>' + escapeHtml(who) + '</b></p>'
+                            + '<input id="swalPw1" type="password" class="swal2-input" placeholder="Password baru (min. 8 karakter)" autocomplete="new-password">'
+                            + '<input id="swalPw2" type="password" class="swal2-input" placeholder="Ulangi password baru" autocomplete="new-password">',
+                        focusConfirm: false,
+                        showCancelButton: true,
+                        reverseButtons: true,
+                        confirmButtonText: 'Simpan',
+                        cancelButtonText: 'Batal',
+                        confirmButtonColor: '#2563EB',
+                        cancelButtonColor: '#64748b',
+                        preConfirm: function () {
+                            var p1 = document.getElementById('swalPw1').value;
+                            var p2 = document.getElementById('swalPw2').value;
+                            if (!p1 || p1.length < 8) { Swal.showValidationMessage('Password minimal 8 karakter'); return false; }
+                            if (p1 !== p2) { Swal.showValidationMessage('Password tidak cocok'); return false; }
+                            return p1;
+                        },
+                    }).then(function (r) {
+                        if (r.isConfirmed) {
+                            form.querySelector('[name="password"]').value = r.value;
+                            form.querySelector('[name="password_confirmation"]').value = r.value;
+                            form.submit();
+                        }
+                    });
+                    return;
+                }
+            });
+        })();
+    </script>
     @stack('scripts')
 </body>
 </html>

@@ -43,7 +43,7 @@
                                        class="grid h-9 w-9 place-items-center rounded-lg text-slate-500 transition-colors hover:bg-blue-50 hover:text-blue-600">
                                         <x-icon name="square-pen" class="h-5 w-5" />
                                     </a>
-                                    <form method="POST" action="{{ route('admin.mahasiswa.reset-password', $m) }}" class="inline" onsubmit="return submitResetPassword(this);">
+                                    <form method="POST" action="{{ route('admin.mahasiswa.reset-password', $m) }}" class="inline" data-reset-password data-name="{{ $m->name }}">
                                         @csrf
                                         <input type="hidden" name="password" value="">
                                         <input type="hidden" name="password_confirmation" value="">
@@ -52,7 +52,7 @@
                                             <x-icon name="key-round" class="h-5 w-5" />
                                         </button>
                                     </form>
-                                    <form method="POST" action="{{ route('admin.mahasiswa.destroy', $m) }}" class="inline" onsubmit="return confirm('Hapus mahasiswa {{ $m->name }}?');">
+                                    <form method="POST" action="{{ route('admin.mahasiswa.destroy', $m) }}" class="inline" data-confirm-delete data-label="mahasiswa" data-name="{{ $m->name }}">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" title="Hapus"
@@ -84,22 +84,4 @@
     @if ($mahasiswa->hasPages())
         <div class="mt-4">{{ $mahasiswa->withQueryString()->links() }}</div>
     @endif
-
-    <script>
-        function submitResetPassword(form) {
-            var pwd = prompt('Masukkan password baru (minimal 8 karakter):');
-            if (!pwd || pwd.length < 8) {
-                if (pwd !== null) alert('Password minimal 8 karakter.');
-                return false;
-            }
-            var conf = prompt('Konfirmasi password baru:');
-            if (pwd !== conf) {
-                alert('Password tidak cocok.');
-                return false;
-            }
-            form.querySelector('[name="password"]').value = pwd;
-            form.querySelector('[name="password_confirmation"]').value = conf;
-            return true;
-        }
-    </script>
 </x-admin-layout>

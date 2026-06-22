@@ -45,7 +45,7 @@
                                        class="grid h-9 w-9 place-items-center rounded-lg text-slate-500 transition-colors hover:bg-blue-50 hover:text-blue-600">
                                         <x-icon name="square-pen" class="h-5 w-5" />
                                     </a>
-                                    <form method="POST" action="{{ route('admin.courses.destroy', $course) }}" class="inline" onsubmit="return confirm('Hapus mata kuliah {{ $course->name }}? Semua presensi terkait ikut terhapus.');">
+                                    <form method="POST" action="{{ route('admin.courses.destroy', $course) }}" class="inline" data-confirm-delete data-label="mata kuliah" data-name="{{ $course->name }}" data-note=" beserta semua presensi terkait">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" title="Hapus"
