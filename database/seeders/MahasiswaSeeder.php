@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
 
 class MahasiswaSeeder extends Seeder
 {
@@ -18,7 +17,7 @@ class MahasiswaSeeder extends Seeder
                 'nim' => '2024010001',
                 'email' => 'adit@student.kampus.ac.id',
                 'phone' => '081234567890',
-                'password' => Hash::make('password'),
+                'password' => 'password',
                 'photo' => null,
             ],
         );
