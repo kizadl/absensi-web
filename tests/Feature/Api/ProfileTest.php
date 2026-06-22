@@ -33,9 +33,9 @@ it('updates name, email and phone via POST + _method=PUT', function () {
         'email' => 'new@example.com',
         'phone' => '08123456789',
     ])->assertOk()
-      ->assertJsonPath('user.name', 'New Name')
-      ->assertJsonPath('user.email', 'new@example.com')
-      ->assertJsonPath('user.phone', '08123456789');
+        ->assertJsonPath('user.name', 'New Name')
+        ->assertJsonPath('user.email', 'new@example.com')
+        ->assertJsonPath('user.phone', '08123456789');
 
     expect($user->fresh()->name)->toBe('New Name');
     expect($user->fresh()->email)->toBe('new@example.com');

@@ -15,11 +15,11 @@ class StoreMahasiswaRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name'     => ['required', 'string', 'max:255'],
-            'nim'      => ['required', 'string', 'max:50', 'unique:users,nim'],
+            'name' => ['required', 'string', 'max:255'],
+            'nim' => ['required', 'string', 'max:50', 'unique:users,nim'],
             'username' => ['required', 'string', 'max:50', 'unique:users,username'],
-            'email'    => ['required', 'email', 'max:255', 'unique:users,email'],
-            'phone'    => ['nullable', 'string', 'max:30'],
+            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+            'phone' => ['nullable', 'string', 'max:30'],
             'password' => ['required', 'confirmed', Password::min(8)],
         ];
     }

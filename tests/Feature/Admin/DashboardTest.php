@@ -2,13 +2,15 @@
 
 use App\Models\Attendance;
 use App\Models\User;
+use Database\Seeders\SettingSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 
 use function Pest\Laravel\actingAs;
 
-uses(\Illuminate\Foundation\Testing\RefreshDatabase::class);
+uses(RefreshDatabase::class);
 
 beforeEach(function () {
-    $this->seed(\Database\Seeders\SettingSeeder::class);
+    $this->seed(SettingSeeder::class);
 });
 
 it('shows stat cards with correct counts', function () {

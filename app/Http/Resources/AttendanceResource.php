@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use Carbon\CarbonInterface;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -17,7 +18,7 @@ class AttendanceResource extends JsonResource
                 'name' => $this->course->name,
                 'code' => $this->course->code,
             ]),
-            'date' => $this->date instanceof \Carbon\CarbonInterface
+            'date' => $this->date instanceof CarbonInterface
                 ? $this->date->toDateString()
                 : (string) $this->date,
             'check_in_at' => optional($this->check_in_at)->toDateTimeString(),

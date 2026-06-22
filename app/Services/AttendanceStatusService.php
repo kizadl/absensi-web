@@ -5,10 +5,12 @@ namespace App\Services;
 use App\Models\Course;
 use App\Models\Setting;
 use Carbon\Carbon;
+use Carbon\CarbonInterface;
 
 class AttendanceStatusService
 {
     public const ON_TIME = 'tepat_waktu';
+
     public const LATE = 'terlambat';
 
     /**
@@ -23,7 +25,7 @@ class AttendanceStatusService
         $local = $time->copy()->setTimezone($tz);
 
         $threshold = Carbon::parse(
-            $course->late_after instanceof \Carbon\CarbonInterface
+            $course->late_after instanceof CarbonInterface
                 ? $course->late_after->format('H:i:s')
                 : $course->late_after,
             $tz,

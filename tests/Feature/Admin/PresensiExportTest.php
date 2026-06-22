@@ -4,14 +4,17 @@ use App\Exports\PresensiExport;
 use App\Models\Attendance;
 use App\Models\User;
 use Carbon\Carbon;
+use Database\Seeders\SettingSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 
 use function Pest\Laravel\actingAs;
 
-uses(\Illuminate\Foundation\Testing\RefreshDatabase::class);
+uses(RefreshDatabase::class);
 
 beforeEach(function () {
-    $this->seed(\Database\Seeders\SettingSeeder::class);
+    $this->seed(SettingSeeder::class);
     $this->admin = User::factory()->create(['role' => 'admin']);
 });
 
@@ -40,7 +43,7 @@ it('builds the export collection from filtered query', function () {
     Attendance::factory()->for($m)->create(['date' => '2026-06-01', 'check_in_status' => 'terlambat']);
     Attendance::factory()->for($m)->create(['date' => '2026-06-02', 'check_in_status' => 'tepat_waktu']);
 
-    $request = \Illuminate\Http\Request::create('/admin/presensi/export/excel', 'GET', ['status' => 'terlambat']);
+    $request = Request::create('/admin/presensi/export/excel', 'GET', ['status' => 'terlambat']);
     $export = new PresensiExport($request);
 
     expect($export->collection())->toHaveCount(1);

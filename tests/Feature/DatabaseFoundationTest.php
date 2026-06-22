@@ -4,7 +4,9 @@ use App\Models\Attendance;
 use App\Models\Course;
 use App\Models\Setting;
 use App\Models\User;
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
 
 uses(RefreshDatabase::class);
 
@@ -54,11 +56,11 @@ it('reads and writes all three models with relations and casts', function () {
     // Casts: date -> Carbon, datetimes -> Carbon, status enum string.
     $fresh = Attendance::find($attendance->id);
     expect($fresh->date->format('Y-m-d'))->toBe('2026-06-21')
-        ->and($fresh->check_in_at)->toBeInstanceOf(\Illuminate\Support\Carbon::class)
-        ->and($fresh->check_out_at)->toBeInstanceOf(\Illuminate\Support\Carbon::class)
+        ->and($fresh->check_in_at)->toBeInstanceOf(Carbon::class)
+        ->and($fresh->check_out_at)->toBeInstanceOf(Carbon::class)
         ->and(in_array($fresh->check_in_status, ['tepat_waktu', 'terlambat'], true))->toBeTrue();
 
     // Unique(user_id, course_id, date) is enforced.
     expect(fn () => Attendance::factory()->for($user)->for($course)->create(['date' => '2026-06-21']))
-        ->toThrow(\Illuminate\Database\QueryException::class);
+        ->toThrow(QueryException::class);
 });

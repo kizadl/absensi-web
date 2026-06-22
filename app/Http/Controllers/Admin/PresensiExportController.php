@@ -14,7 +14,7 @@ class PresensiExportController extends Controller
     {
         return Excel::download(
             new PresensiExport($request),
-            'presensi-' . now()->format('Ymd-His') . '.xlsx'
+            'presensi-'.now()->format('Ymd-His').'.xlsx'
         );
     }
 
@@ -25,6 +25,6 @@ class PresensiExportController extends Controller
         $pdf = Pdf::loadView('admin.presensi.pdf', compact('presensi'))
             ->setPaper('a4', 'landscape');
 
-        return $pdf->download('presensi-' . now()->format('Ymd-His') . '.pdf');
+        return $pdf->download('presensi-'.now()->format('Ymd-His').'.pdf');
     }
 }

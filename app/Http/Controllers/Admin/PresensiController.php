@@ -15,14 +15,10 @@ class PresensiController extends Controller
     {
         return Attendance::query()
             ->with('user')
-            ->when($request->filled('tanggal_dari'), fn ($q) =>
-                $q->whereDate('date', '>=', $request->date('tanggal_dari')))
-            ->when($request->filled('tanggal_sampai'), fn ($q) =>
-                $q->whereDate('date', '<=', $request->date('tanggal_sampai')))
-            ->when($request->filled('mahasiswa_id'), fn ($q) =>
-                $q->where('user_id', $request->integer('mahasiswa_id')))
-            ->when($request->filled('status'), fn ($q) =>
-                $q->where('check_in_status', $request->string('status')->toString()))
+            ->when($request->filled('tanggal_dari'), fn ($q) => $q->whereDate('date', '>=', $request->date('tanggal_dari')))
+            ->when($request->filled('tanggal_sampai'), fn ($q) => $q->whereDate('date', '<=', $request->date('tanggal_sampai')))
+            ->when($request->filled('mahasiswa_id'), fn ($q) => $q->where('user_id', $request->integer('mahasiswa_id')))
+            ->when($request->filled('status'), fn ($q) => $q->where('check_in_status', $request->string('status')->toString()))
             ->orderByDesc('date');
     }
 

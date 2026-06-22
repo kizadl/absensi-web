@@ -3,7 +3,6 @@
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\RateLimiter;
 
 uses(RefreshDatabase::class);
 
@@ -41,7 +40,7 @@ it('rejects invalid credentials with 422', function () {
         'username' => 'adit',
         'password' => 'wrong-password',
     ])->assertStatus(422)
-      ->assertJsonValidationErrors(['username']);
+        ->assertJsonValidationErrors(['username']);
 });
 
 it('rejects login for an unknown username with 422', function () {
@@ -49,7 +48,7 @@ it('rejects login for an unknown username with 422', function () {
         'username' => 'ghost',
         'password' => 'password',
     ])->assertStatus(422)
-      ->assertJsonValidationErrors(['username']);
+        ->assertJsonValidationErrors(['username']);
 });
 
 it('requires username and password', function () {

@@ -11,6 +11,7 @@ class SettingController extends Controller
     public function edit()
     {
         $setting = $this->setting();
+
         return view('admin.settings.edit', compact('setting'));
     }
 

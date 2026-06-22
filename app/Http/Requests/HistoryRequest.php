@@ -15,6 +15,7 @@ class HistoryRequest extends FormRequest
     {
         return [
             'month' => ['nullable', 'date_format:Y-m'],
+            'course_id' => ['nullable', 'integer', 'exists:courses,id'],
         ];
     }
 }

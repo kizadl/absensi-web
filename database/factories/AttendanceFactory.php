@@ -2,12 +2,13 @@
 
 namespace Database\Factories;
 
+use App\Models\Attendance;
 use App\Models\Course;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Attendance>
+ * @extends Factory<Attendance>
  */
 class AttendanceFactory extends Factory
 {
@@ -23,7 +24,7 @@ class AttendanceFactory extends Factory
         // multiple attendances for the same user+course (e.g. pagination tests).
         static $seq = 0;
         $date = now()->subDays($seq++)->toDateString();
-        $checkIn = \DateTime::createFromFormat('Y-m-d H:i', $date . ' 07:' . fake()->numberBetween(0, 59));
+        $checkIn = \DateTime::createFromFormat('Y-m-d H:i', $date.' 07:'.str_pad((string) fake()->numberBetween(0, 59), 2, '0', STR_PAD_LEFT));
 
         return [
             'user_id' => User::factory(),

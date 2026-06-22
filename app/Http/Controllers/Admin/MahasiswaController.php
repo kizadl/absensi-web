@@ -7,6 +7,8 @@ use App\Http\Requests\Admin\StoreMahasiswaRequest;
 use App\Http\Requests\Admin\UpdateMahasiswaRequest;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rules\Password;
+
 class MahasiswaController extends Controller
 {
     public function index(Request $request)
@@ -17,8 +19,8 @@ class MahasiswaController extends Controller
             ->when($search, function ($query) use ($search) {
                 $query->where(function ($q) use ($search) {
                     $q->where('name', 'like', "%{$search}%")
-                      ->orWhere('nim', 'like', "%{$search}%")
-                      ->orWhere('username', 'like', "%{$search}%");
+                        ->orWhere('nim', 'like', "%{$search}%")
+                        ->orWhere('username', 'like', "%{$search}%");
                 });
             })
             ->orderBy('name')
@@ -76,7 +78,7 @@ class MahasiswaController extends Controller
         abort_unless($mahasiswa->role === 'mahasiswa', 404);
 
         $request->validate([
-            'password' => ['required', 'confirmed', \Illuminate\Validation\Rules\Password::min(8)],
+            'password' => ['required', 'confirmed', Password::min(8)],
         ]);
 
         $mahasiswa->update(['password' => $request->input('password')]);

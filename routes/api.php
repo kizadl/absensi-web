@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AttendanceController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\CourseController;
 use App\Http\Controllers\Api\ProfileController;
 use App\Http\Controllers\Api\SettingController;
 use Illuminate\Support\Facades\Route;
@@ -16,10 +17,10 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/settings/location', [SettingController::class, 'location']);
 
-    Route::prefix('attendance')->group(function () {
-        Route::get('/today', [AttendanceController::class, 'today']);
-        Route::post('/check-in', [AttendanceController::class, 'checkIn']);
-        Route::post('/check-out', [AttendanceController::class, 'checkOut']);
-        Route::get('/history', [AttendanceController::class, 'history']);
-    });
+    Route::get('/courses', [CourseController::class, 'index']);
+    Route::get('/courses/{course}/today', [CourseController::class, 'today']);
+    Route::post('/courses/{course}/check-in', [CourseController::class, 'checkIn']);
+    Route::post('/courses/{course}/check-out', [CourseController::class, 'checkOut']);
+
+    Route::get('/attendance/history', [AttendanceController::class, 'history']);
 });
