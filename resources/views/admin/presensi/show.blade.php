@@ -19,6 +19,25 @@
                 </div>
             </div>
 
+            <div class="mt-4 flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2.5">
+                <span class="inline-flex items-center gap-2 text-sm font-medium text-slate-700">
+                    <x-icon name="clipboard-list" class="h-4 w-4 text-blue-500" /> Mata Kuliah
+                </span>
+                <span class="text-right text-sm">
+                    @if ($attendance->course)
+                        <span class="font-semibold text-slate-800">{{ $attendance->course->name }}</span>
+                        <span class="ml-1 text-slate-400">({{ $attendance->course->code }})</span>
+                        <span class="mt-0.5 block text-xs text-slate-400">
+                            Jam matkul {{ \Illuminate\Support\Str::of($attendance->course->check_in_start)->substr(0, 5) }} ·
+                            telat > {{ \Illuminate\Support\Str::of($attendance->course->late_after)->substr(0, 5) }} ·
+                            pulang {{ \Illuminate\Support\Str::of($attendance->course->check_out_start)->substr(0, 5) }}
+                        </span>
+                    @else
+                        <span class="text-slate-300">—</span>
+                    @endif
+                </span>
+            </div>
+
             <div class="mt-5 space-y-5">
                 <div>
                     <div class="flex items-center justify-between">

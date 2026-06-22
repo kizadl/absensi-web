@@ -1,6 +1,6 @@
 <x-admin-layout :header="'Histori Presensi'" title="Presensi" :subheader="'Rekap kehadiran masuk & pulang mahasiswa'">
     <form method="GET" class="card mb-4 p-4">
-        <div class="grid grid-cols-1 items-end gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <div class="grid grid-cols-1 items-end gap-3 sm:grid-cols-2 lg:grid-cols-6">
             <div>
                 <label class="mb-1 block text-xs font-medium text-slate-500">Dari Tanggal</label>
                 <input type="date" name="tanggal_dari" value="{{ request('tanggal_dari') }}" class="input" />
@@ -8,6 +8,15 @@
             <div>
                 <label class="mb-1 block text-xs font-medium text-slate-500">Sampai Tanggal</label>
                 <input type="date" name="tanggal_sampai" value="{{ request('tanggal_sampai') }}" class="input" />
+            </div>
+            <div>
+                <label class="mb-1 block text-xs font-medium text-slate-500">Mata Kuliah</label>
+                <select name="course_id" class="input">
+                    <option value="">Semua Matkul</option>
+                    @foreach ($courses as $course)
+                        <option value="{{ $course->id }}" @selected(request('course_id') == $course->id)>{{ $course->code }} — {{ $course->name }}</option>
+                    @endforeach
+                </select>
             </div>
             <div>
                 <label class="mb-1 block text-xs font-medium text-slate-500">Mahasiswa</label>
@@ -142,6 +151,7 @@
                     <tr>
                         <th class="th">Tanggal</th>
                         <th class="th">Mahasiswa</th>
+                        <th class="th">Matkul</th>
                         <th class="th">Masuk</th>
                         <th class="th">Pulang</th>
                         <th class="th">Status</th>
@@ -153,6 +163,14 @@
                         <tr class="transition-colors hover:bg-slate-50/70">
                             <td class="td whitespace-nowrap text-slate-700">{{ \Illuminate\Support\Carbon::parse($row->date)->isoFormat('DD MMM YYYY') }}</td>
                             <td class="td font-medium text-slate-800">{{ $row->user?->name }}</td>
+                            <td class="td whitespace-nowrap">
+                                @if ($row->course)
+                                    <span class="badge badge-success">{{ $row->course->code }}</span>
+                                    <span class="ml-1 text-slate-600">{{ $row->course->name }}</span>
+                                @else
+                                    <span class="text-slate-300">—</span>
+                                @endif
+                            </td>
                             <td class="td whitespace-nowrap text-slate-600">
                                 <span class="inline-flex items-center gap-1.5">
                                     <x-icon name="log-in" class="h-4 w-4 text-emerald-500" />
@@ -183,7 +201,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="px-4 py-14">
+                            <td colspan="7" class="px-4 py-14">
                                 <div class="flex flex-col items-center text-center">
                                     <span class="mb-3 grid h-12 w-12 place-items-center rounded-full bg-slate-100 text-slate-400">
                                         <x-icon name="calendar-check" class="h-6 w-6" />
