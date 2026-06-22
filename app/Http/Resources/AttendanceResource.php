@@ -11,6 +11,12 @@ class AttendanceResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'course_id' => $this->course_id,
+            'course' => $this->whenLoaded('course', fn () => [
+                'id' => $this->course->id,
+                'name' => $this->course->name,
+                'code' => $this->course->code,
+            ]),
             'date' => $this->date instanceof \Carbon\CarbonInterface
                 ? $this->date->toDateString()
                 : (string) $this->date,
