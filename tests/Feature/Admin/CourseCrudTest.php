@@ -101,3 +101,35 @@ it('deletes a course', function () {
 
     $this->assertDatabaseMissing('courses', ['id' => $course->id]);
 });
+
+it('renders jam column as HH:MM on the courses index (not as datetime)', function () {
+    Course::factory()->create([
+        'check_in_start' => '07:00:00',
+        'late_after' => '07:15:00',
+        'check_out_start' => '15:00:00',
+    ]);
+
+    actingAs(adminUser())
+        ->get(route('admin.courses.index'))
+        ->assertOk()
+        ->assertSee('07:00')
+        ->assertSee('07:15')
+        ->assertSee('15:00')
+        ->assertDontSee('2026-');
+});
+
+it('edit form pre-fills time inputs as HH:MM not as datetime', function () {
+    $course = Course::factory()->create([
+        'check_in_start' => '07:00:00',
+        'late_after' => '07:15:00',
+        'check_out_start' => '15:00:00',
+    ]);
+
+    actingAs(adminUser())
+        ->get(route('admin.courses.edit', $course))
+        ->assertOk()
+        ->assertSee('value="07:00"', false)
+        ->assertSee('value="07:15"', false)
+        ->assertSee('value="15:00"', false)
+        ->assertDontSee('2026-');
+});

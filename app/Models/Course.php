@@ -25,18 +25,6 @@ class Course extends Model
     ];
 
     /**
-     * @return array<string, string>
-     */
-    protected function casts(): array
-    {
-        return [
-            'check_in_start' => 'datetime:H:i:s',
-            'late_after' => 'datetime:H:i:s',
-            'check_out_start' => 'datetime:H:i:s',
-        ];
-    }
-
-    /**
      * @return HasMany<Attendance, $this>
      */
     public function attendances(): HasMany
