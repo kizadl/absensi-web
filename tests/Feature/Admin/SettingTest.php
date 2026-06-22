@@ -26,9 +26,6 @@ it('saves settings', function () {
         'campus_lat' => '-6.1234567',
         'campus_lng' => '106.7654321',
         'radius_meters' => 150,
-        'check_in_start' => '07:00',
-        'late_after' => '08:00',
-        'check_out_start' => '16:00',
         'timezone' => 'Asia/Jakarta',
     ])->assertRedirect(route('admin.settings.edit'));
 
@@ -44,11 +41,8 @@ it('rejects invalid settings', function () {
         'campus_lat' => 'abc',
         'campus_lng' => '106.7',
         'radius_meters' => -5,
-        'check_in_start' => '25:00',
-        'late_after' => '08:00',
-        'check_out_start' => '16:00',
         'timezone' => 'Mars/Phobos',
-    ])->assertSessionHasErrors(['campus_name', 'campus_lat', 'radius_meters', 'check_in_start', 'timezone']);
+    ])->assertSessionHasErrors(['campus_name', 'campus_lat', 'radius_meters', 'timezone']);
 });
 
 it('loads settings form even when no settings row exists', function () {

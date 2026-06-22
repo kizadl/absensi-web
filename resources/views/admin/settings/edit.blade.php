@@ -1,4 +1,4 @@
-<x-admin-layout :header="'Pengaturan'" title="Pengaturan" :subheader="'Titik kampus, radius geofence, dan jam presensi'">
+<x-admin-layout :header="'Pengaturan'" title="Pengaturan" :subheader="'Titik kampus & radius geofence'">
     @push('head')
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     @endpush
@@ -57,23 +57,9 @@
                 <p class="mt-1.5 text-xs text-slate-400">Mahasiswa hanya bisa presensi dalam radius ini dari titik kampus.</p>
             </div>
 
-            <div class="flex items-center gap-2 border-t border-slate-100 pt-5">
-                <x-icon name="clock" class="h-5 w-5 text-blue-600" />
-                <h2 class="text-sm font-semibold text-slate-800">Jam Presensi</h2>
-            </div>
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                <div>
-                    <label for="check_in_start" class="label">Jam Masuk</label>
-                    <input id="check_in_start" type="time" name="check_in_start" value="{{ old('check_in_start', \Illuminate\Support\Str::of($setting->check_in_start)->substr(0, 5)) }}" class="input" />
-                </div>
-                <div>
-                    <label for="late_after" class="label">Batas Terlambat</label>
-                    <input id="late_after" type="time" name="late_after" value="{{ old('late_after', \Illuminate\Support\Str::of($setting->late_after)->substr(0, 5)) }}" class="input" />
-                </div>
-                <div>
-                    <label for="check_out_start" class="label">Jam Pulang</label>
-                    <input id="check_out_start" type="time" name="check_out_start" value="{{ old('check_out_start', \Illuminate\Support\Str::of($setting->check_out_start)->substr(0, 5)) }}" class="input" />
-                </div>
+            <div class="flex items-start gap-2.5 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-blue-700">
+                <x-icon name="info" class="mt-0.5 h-5 w-5 shrink-0 text-blue-500" />
+                <span>Jam presensi (masuk, terlambat, pulang) kini diatur <strong>per mata kuliah</strong> di menu <a href="{{ route('admin.courses.index') }}" class="font-semibold underline">Mata Kuliah</a>.</span>
             </div>
             <div>
                 <label for="timezone" class="label">Timezone</label>
