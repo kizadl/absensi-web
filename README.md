@@ -1,66 +1,151 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# E-Presensi — Web Admin (Panel Dosen)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Panel admin berbasis **Laravel** untuk sistem presensi mahasiswa berbasis **geofence** (lokasi).
+Dosen/admin mengelola mahasiswa, mata kuliah, titik kampus, dan melihat rekap presensi.
+Aplikasi mahasiswanya ada di repo terpisah: **[absensi-mobile](https://github.com/kizadl/absensi-mobile)** (Flutter).
 
-## About Laravel
+> Backend ini menyediakan REST API (Sanctum token) yang dipakai oleh aplikasi mobile, **sekaligus** panel web admin (Blade).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## ✨ Fitur
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Login admin (dosen) + autentikasi token (Sanctum) untuk mobile
+- CRUD **Mahasiswa** (+ reset password)
+- CRUD **Mata Kuliah** — tiap matkul punya jam masuk / batas terlambat / jam pulang sendiri
+- **Pengaturan geofence**: titik kampus (cari lewat peta) + radius (meter)
+- Rekap **Presensi** per matkul + export
+- Validasi jarak presensi dihitung ulang di server (haversine) terhadap titik kampus
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 🧰 Prasyarat (yang harus terpasang di laptop)
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+| Kebutuhan | Versi minimal | Catatan |
+|-----------|---------------|---------|
+| **PHP** | 8.2+ (dikembangkan di 8.3) | dengan ekstensi: `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`, `gd`/`zip` |
+| **Composer** | 2.x | manajer paket PHP |
+| **MySQL / MariaDB** | MySQL 8 / MariaDB 10.4+ | atau pakai bundel **Laragon / XAMPP** |
+| **Node.js + npm** | Node 18+ | untuk build aset (Vite + Tailwind) |
+| **Git** | — | untuk clone repo |
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+> 💡 **Paling gampang di Windows: pakai [Laragon](https://laragon.org/)** — sudah sepaket PHP + MySQL + Composer. Tinggal taruh project di `C:\laragon\www\`.
 
-## Laravel Sponsors
+---
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## 🚀 Cara Setup
 
-### Premium Partners
+```bash
+# 1. Clone
+git clone https://github.com/kizadl/absensi-web.git
+cd absensi-web
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+# 2. Install dependency PHP & JS
+composer install
+npm install
 
-## Contributing
+# 3. Siapkan file environment
+cp .env.example .env        # Windows (CMD/PowerShell): copy .env.example .env
+php artisan key:generate
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 4. Atur koneksi database di `.env`
 
-## Code of Conduct
+Buka file `.env`, **ganti bagian database** menjadi MySQL (defaultnya masih sqlite):
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```env
+APP_NAME=E-Presensi
+APP_TIMEZONE=Asia/Jakarta
 
-## Security Vulnerabilities
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=epresensi
+DB_USERNAME=root
+DB_PASSWORD=          # Laragon/XAMPP biasanya kosong; isi kalau MySQL-mu pakai password
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Lalu **buat database kosong** bernama `epresensi` (lewat phpMyAdmin / HeidiSQL / Adminer, atau CLI):
 
-## License
+```sql
+CREATE DATABASE epresensi CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 5. Migrasi + isi data awal (seeder)
+
+```bash
+php artisan migrate --seed
+```
+
+### 6. Build aset frontend + jalankan server
+
+```bash
+npm run build          # build sekali (produksi). Untuk live-reload saat ngoprek: npm run dev
+php artisan serve
+```
+
+Buka **http://127.0.0.1:8000** 🎉
+
+---
+
+## 🔑 Akun default (hasil seeder)
+
+| Peran | Login | Password | Dipakai di |
+|-------|-------|----------|-----------|
+| **Admin / Dosen** | `admin@kampus.ac.id` | `password` | Web (panel ini) |
+| **Mahasiswa** | `adit` | `password` | Aplikasi **mobile** |
+
+---
+
+## 📍 Penting: atur lokasi kampus dulu
+
+Geofence default seed berada di **Jember**. Sebelum tes presensi dari HP:
+
+1. Login admin → menu **Pengaturan**
+2. Cari lokasi kampus/rumahmu di kolom **Cari Lokasi** (atau klik/geser pin di peta)
+3. Atur **radius** (mis. 100 m), lalu **Simpan**
+
+Mahasiswa hanya bisa presensi kalau berada dalam radius ini dari titik kampus.
+
+---
+
+## 🔗 Menghubungkan aplikasi mobile
+
+Aplikasi mobile perlu tahu alamat API backend ini. Defaultnya `http://127.0.0.1:8000/api`.
+Cara mengarahkannya tergantung HP/emulator — **baca [README absensi-mobile](https://github.com/kizadl/absensi-mobile)** bagian *Konfigurasi Backend URL*.
+
+Kalau backend mau diakses dari HP fisik di **WiFi yang sama**, jalankan server dengan:
+
+```bash
+php artisan serve --host=0.0.0.0
+```
+
+lalu app mobile pakai `http://<IP-LAN-laptop>:8000/api` (cek IP dengan `ipconfig`).
+
+---
+
+## 🛠️ Perintah berguna
+
+```bash
+php artisan test                 # jalankan test suite (Pest)
+php artisan migrate:fresh --seed # reset DB + isi ulang data awal
+npm run dev                      # Vite dev server (hot reload aset)
+./vendor/bin/pint                # format kode PHP
+```
+
+---
+
+## 🧯 Troubleshooting
+
+- **Halaman blank / error aset** → jalankan `npm run build` (atau `npm run dev`).
+- **`could not find driver`** → ekstensi `pdo_mysql` belum aktif di `php.ini`.
+- **`SQLSTATE... Access denied`** → cek `DB_USERNAME` / `DB_PASSWORD` di `.env`.
+- **`APP_KEY` error** → jalankan `php artisan key:generate`.
+- **Mau cepat tanpa MySQL?** Biarkan `DB_CONNECTION=sqlite`, jalankan
+  `php artisan migrate --seed` (file `database/database.sqlite` dibuat otomatis). Untuk tugas ini disarankan tetap MySQL.
+
+---
+
+## 📦 Tech stack
+
+Laravel 12 · Sanctum · Breeze (Blade) · Tailwind CSS · Vite · Leaflet/OpenStreetMap · Chart.js · Pest · MySQL
