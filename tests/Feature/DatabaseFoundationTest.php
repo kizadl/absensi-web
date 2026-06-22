@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Attendance;
+use App\Models\Course;
 use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -26,18 +27,24 @@ it('runs all seeders and exposes the expected default rows', function () {
     expect((float) $setting->campus_lat)->toBe(-8.1721)
         ->and((float) $setting->campus_lng)->toBe(113.7)
         ->and($setting->radius_meters)->toBe(100)
-        ->and($setting->timezone)->toBe('Asia/Jakarta')
-        ->and(substr($setting->check_in_start, 0, 5))->toBe('07:00')
-        ->and(substr($setting->late_after, 0, 5))->toBe('07:30')
-        ->and(substr($setting->check_out_start, 0, 5))->toBe('15:00');
+        ->and($setting->timezone)->toBe('Asia/Jakarta');
+
+    // Three courses seeded with timing and lecturer info.
+    $courses = Course::all();
+    expect($courses)->toHaveCount(3)
+        ->and(Course::where('code', 'IF301')->first())->not->toBeNull()
+        ->and(Course::where('code', 'IF302')->first())->not->toBeNull()
+        ->and(Course::where('code', 'IF303')->first())->not->toBeNull();
 });
 
 it('reads and writes all three models with relations and casts', function () {
     $user = User::factory()->create();
+    $course = Course::factory()->create();
 
     $attendance = Attendance::factory()
         ->checkedOut()
         ->for($user)
+        ->for($course)
         ->create(['date' => '2026-06-21']);
 
     // Relations resolve both ways.
@@ -51,7 +58,7 @@ it('reads and writes all three models with relations and casts', function () {
         ->and($fresh->check_out_at)->toBeInstanceOf(\Illuminate\Support\Carbon::class)
         ->and(in_array($fresh->check_in_status, ['tepat_waktu', 'terlambat'], true))->toBeTrue();
 
-    // Unique(user_id, date) is enforced.
-    expect(fn () => Attendance::factory()->for($user)->create(['date' => '2026-06-21']))
+    // Unique(user_id, course_id, date) is enforced.
+    expect(fn () => Attendance::factory()->for($user)->for($course)->create(['date' => '2026-06-21']))
         ->toThrow(\Illuminate\Database\QueryException::class);
 });
